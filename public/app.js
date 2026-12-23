@@ -823,7 +823,7 @@
       setSyncStatus('PIN undangan belum terverifikasi. Muat ulang halaman dan masukkan PIN Anda.', true);
       return;
     }
-    setSyncStatus('Menyimpan ke Spreadsheet...');
+    setSyncStatus('Menyimpan RSVP & ucapan...');
     try {
       const res = await fetch(GOOGLE_SHEET_URL, {
         method: 'POST',
@@ -861,7 +861,7 @@
       } else {
         fetchWishesFromSheet();
       }
-      setSyncStatus('Data RSVP & ucapan berhasil tersimpan di Google Spreadsheet.');
+      setSyncStatus('Data RSVP & ucapan berhasil tersimpan.');
     } catch (err) {
       const isBadScript = err && err.message === 'INVALID_JSON';
       const customMsg =
@@ -870,8 +870,8 @@
           : '';
       setSyncStatus(
         isBadScript
-          ? 'Gagal menyimpan ke Spreadsheet: skrip Apps Script belum terpasang atau belum di-deploy versi baru.'
-          : customMsg || 'Gagal terhubung ke Spreadsheet saat ini. Silakan coba kirim ulang.',
+          ? 'Gagal menyimpan data RSVP saat ini.'
+          : customMsg || 'Gagal menyimpan saat ini. Silakan coba kirim ulang.',
         true
       );
     }

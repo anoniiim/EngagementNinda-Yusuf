@@ -481,71 +481,29 @@ textarea {
   display: block;
   width: 100%;
   height: auto;
-  filter: brightness(1.08) contrast(1.14);
+  filter: brightness(1.06) contrast(1.12);
   transform-origin: 55% 48%;
   animation: phoenixSoar 2.8s ease-in-out infinite alternate;
 }
 
+.phoenix-img-flip {
+  transform: scaleX(-1);
+  animation: phoenixSoarFlip 3.1s ease-in-out infinite alternate;
+}
+
 .phoenix-left {
-  top: 11%;
+  top: 12%;
   left: -175px;
-  width: 162px;
+  width: 165px;
   animation: phoenixFlyLeftToRight 16s linear infinite;
 }
 
 .phoenix-right {
-  top: 47%;
-  left: -165px;
-  width: 140px;
-  animation: phoenixFlyLeftToRight 20s linear infinite;
-  animation-delay: -9s;
-}
-
-.phoenix-scene-flight {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 1;
-  overflow: hidden;
-}
-
-.phoenix-hero {
-  top: 10%;
-  left: -165px;
-  width: 138px;
-  animation: phoenixFlyLeftToRightSoft 19s linear infinite;
-  animation-delay: -4s;
-}
-
-.phoenix-quote-1 {
-  top: 16%;
-  left: -165px;
-  width: 142px;
-  animation: phoenixFlyLeftToRight 17s linear infinite;
-}
-
-.phoenix-quote-2 {
-  top: 66%;
-  left: -145px;
-  width: 118px;
-  animation: phoenixFlyLeftToRightSoft 23s linear infinite;
-  animation-delay: -10s;
-}
-
-.phoenix-closing {
-  top: 17%;
-  left: -160px;
-  width: 138px;
-  animation: phoenixFlyLeftToRightSoft 18s linear infinite;
+  top: 50%;
+  right: -175px;
+  width: 155px;
+  animation: phoenixFlyRightToLeft 19s linear infinite;
   animation-delay: -6s;
-}
-
-.phoenix-venue {
-  top: 7%;
-  left: -158px;
-  width: 136px;
-  animation: phoenixFlyLeftToRightSoft 19s linear infinite;
-  animation-delay: -4s;
 }
 
 @keyframes phoenixFlyLeftToRight {
@@ -553,15 +511,15 @@ textarea {
     transform: translate3d(0, 20px, 0) rotate(-4deg);
     opacity: 0;
   }
-  9% {
-    opacity: 0.78;
+  8% {
+    opacity: 0.72;
   }
   50% {
     transform: translate3d(340px, -18px, 0) rotate(2deg);
-    opacity: 0.84;
+    opacity: 0.78;
   }
-  91% {
-    opacity: 0.72;
+  92% {
+    opacity: 0.68;
   }
   100% {
     transform: translate3d(680px, -36px, 0) rotate(-3deg);
@@ -569,23 +527,23 @@ textarea {
   }
 }
 
-@keyframes phoenixFlyLeftToRightSoft {
+@keyframes phoenixFlyRightToLeft {
   0% {
-    transform: translate3d(0, 16px, 0) rotate(-3deg);
+    transform: translate3d(0, 18px, 0) rotate(4deg);
     opacity: 0;
   }
-  10% {
-    opacity: 0.62;
-  }
-  50% {
-    transform: translate3d(340px, -14px, 0) rotate(2deg);
+  8% {
     opacity: 0.68;
   }
-  90% {
-    opacity: 0.56;
+  50% {
+    transform: translate3d(-340px, -16px, 0) rotate(-2deg);
+    opacity: 0.75;
+  }
+  92% {
+    opacity: 0.66;
   }
   100% {
-    transform: translate3d(680px, -32px, 0) rotate(-2deg);
+    transform: translate3d(-680px, -34px, 0) rotate(3deg);
     opacity: 0;
   }
 }
@@ -599,7 +557,16 @@ textarea {
   }
 }
 
-/* Cover Flowing Waterfall, Mist & Shimmering Golden River Ripples */
+@keyframes phoenixSoarFlip {
+  from {
+    transform: scaleX(-1) translateY(-3px) scaleY(1);
+  }
+  to {
+    transform: scaleX(-1) translateY(4px) scaleY(0.92);
+  }
+}
+
+/* Cover Flowing Waterfall, Mist & Shimmering Golden Pond Ripples */
 .cover-water-fx {
   position: absolute;
   inset: 0;
@@ -618,7 +585,7 @@ textarea {
   overflow: hidden;
   transform: skewX(12deg);
   border-radius: 6px;
-  opacity: 0.8;
+  opacity: 0.72;
   mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 84%, transparent 100%);
   -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 84%, transparent 100%);
 }
@@ -629,88 +596,64 @@ textarea {
   width: 2.5px;
   height: 45%;
   border-radius: 999px;
-  background: linear-gradient(180deg, transparent 0%, rgba(255, 250, 236, 0.92) 45%, rgba(235, 212, 168, 0.55) 80%, transparent 100%);
-  animation: waterfallFlow 1.5s linear infinite;
+  background: linear-gradient(180deg, transparent 0%, rgba(255, 250, 236, 0.9) 45%, rgba(235, 212, 168, 0.5) 80%, transparent 100%);
+  animation: waterfallFlow 1.6s linear infinite;
 }
 
-.wf-1 { left: 20%; animation-duration: 1.4s; }
-.wf-2 { left: 50%; width: 3px; animation-duration: 1.8s; animation-delay: -0.6s; }
-.wf-3 { left: 78%; width: 2px; animation-duration: 1.55s; animation-delay: -1.1s; }
+.wf-1 { left: 20%; animation-duration: 1.45s; }
+.wf-2 { left: 50%; width: 3px; animation-duration: 1.85s; animation-delay: -0.6s; }
+.wf-3 { left: 78%; width: 2px; animation-duration: 1.6s; animation-delay: -1.1s; }
 
 @keyframes waterfallFlow {
   0% { transform: translateY(0); opacity: 0; }
-  20% { opacity: 0.9; }
-  80% { opacity: 0.72; }
+  20% { opacity: 0.85; }
+  80% { opacity: 0.7; }
   100% { transform: translateY(310%); opacity: 0; }
 }
 
 .waterfall-mist {
   position: absolute;
-  left: 11%;
-  bottom: 11.5%;
-  width: 24%;
-  height: 5.5%;
+  left: 12%;
+  bottom: 12%;
+  width: 22%;
+  height: 5%;
   border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgba(252, 245, 230, 0.58) 0%, rgba(242, 224, 186, 0.24) 55%, transparent 78%);
+  background: radial-gradient(ellipse at center, rgba(252, 245, 230, 0.52) 0%, rgba(242, 224, 186, 0.2) 55%, transparent 78%);
   animation: mistPulse 3.2s ease-in-out infinite alternate;
 }
 
 @keyframes mistPulse {
-  from { transform: scale(0.92); opacity: 0.58; }
-  to { transform: scale(1.2) translateY(-3px); opacity: 0.96; }
+  from { transform: scale(0.92); opacity: 0.55; }
+  to { transform: scale(1.18) translateY(-3px); opacity: 0.95; }
 }
 
 .pond-ripples {
   position: absolute;
-  left: 14%;
-  right: 14%;
-  bottom: 3.5%;
-  height: 11.5%;
+  left: 26%;
+  right: 22%;
+  bottom: 4.5%;
+  height: 9.5%;
   overflow: hidden;
-  mask-image: linear-gradient(90deg, transparent 0%, #000 16%, #000 84%, transparent 100%);
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 16%, #000 84%, transparent 100%);
-}
-
-.pond-flow-band {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(246, 224, 162, 0.14) 24%,
-    rgba(255, 244, 210, 0.22) 50%,
-    rgba(246, 224, 162, 0.12) 76%,
-    transparent 100%
-  );
-  animation: riverSheenGlide 6.8s ease-in-out infinite alternate;
 }
 
 .pond-ripple {
   position: absolute;
   height: 2px;
   border-radius: 999px;
-  background: linear-gradient(90deg, transparent 0%, rgba(255, 238, 190, 0.88) 50%, transparent 100%);
-  animation: riverCurrentFlow 5.4s linear infinite;
+  background: linear-gradient(90deg, transparent 0%, rgba(246, 224, 162, 0.78) 50%, transparent 100%);
+  animation: rippleDrift 3.8s ease-in-out infinite alternate;
 }
 
-.pr-1 { top: 14%; left: -32%; width: 42%; animation-duration: 5.2s; }
-.pr-2 { top: 28%; left: -46%; width: 58%; animation-duration: 6.4s; animation-delay: -1.8s; }
-.pr-3 { top: 44%; left: -38%; width: 48%; animation-duration: 5.8s; animation-delay: -3.2s; }
-.pr-4 { top: 58%; left: -52%; width: 66%; animation-duration: 7.0s; animation-delay: -0.9s; }
-.pr-5 { top: 72%; left: -36%; width: 46%; animation-duration: 5.5s; animation-delay: -2.4s; }
-.pr-6 { top: 84%; left: -44%; width: 56%; animation-duration: 6.6s; animation-delay: -4.1s; height: 2.5px; }
-.pr-7 { top: 36%; left: -28%; width: 34%; animation-duration: 4.8s; animation-delay: -2.9s; }
+.pr-1 { top: 14%; left: 26%; width: 42%; animation-duration: 3.4s; }
+.pr-2 { top: 32%; left: 16%; width: 64%; animation-duration: 4.2s; animation-delay: -1.2s; }
+.pr-3 { top: 50%; left: 22%; width: 52%; animation-duration: 3.8s; animation-delay: -2.1s; }
+.pr-4 { top: 68%; left: 12%; width: 70%; animation-duration: 4.6s; animation-delay: -0.7s; }
+.pr-5 { top: 84%; left: 28%; width: 44%; animation-duration: 3.6s; animation-delay: -1.8s; }
 
-@keyframes riverCurrentFlow {
-  0% { transform: translateX(0); opacity: 0; }
-  18% { opacity: 0.82; }
-  82% { opacity: 0.72; }
-  100% { transform: translateX(340%); opacity: 0; }
-}
-
-@keyframes riverSheenGlide {
-  from { transform: translateX(-14%); opacity: 0.52; }
-  to { transform: translateX(14%); opacity: 0.92; }
+@keyframes rippleDrift {
+  0% { transform: translateX(-10px) scaleX(0.86); opacity: 0.28; }
+  50% { opacity: 0.85; }
+  100% { transform: translateX(12px) scaleX(1.12); opacity: 0.36; }
 }
 
 .cover-mist {
@@ -1113,90 +1056,7 @@ body.cover-opened .hero-img {
 .hero-scrim {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(28, 3, 6, 0.56) 0%, rgba(43, 5, 8, 0.22) 44%, rgba(24, 2, 5, 0.68) 78%, rgba(18, 2, 4, 0.8) 100%);
-}
-
-/* Flowing Golden River Effect over Halaman Awal Mirror Water */
-.hero-river-fx {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 27%;
-  pointer-events: none;
-  overflow: hidden;
-  mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 92%, transparent 100%);
-  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 92%, transparent 100%);
-}
-
-.river-sheen {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(246, 224, 162, 0.14) 22%,
-    rgba(255, 240, 200, 0.26) 50%,
-    rgba(246, 224, 162, 0.14) 78%,
-    transparent 100%
-  );
-  animation: riverSheenGlide 7.4s ease-in-out infinite alternate;
-}
-
-.river-waves {
-  position: absolute;
-  inset: 0;
-}
-
-.river-wave {
-  position: absolute;
-  left: -45%;
-  height: 2px;
-  border-radius: 999px;
-  background: linear-gradient(90deg, transparent 0%, rgba(255, 241, 198, 0.86) 50%, transparent 100%);
-  box-shadow: 0 0 8px rgba(246, 214, 138, 0.45);
-  animation: riverCurrentFlow 6s linear infinite;
-}
-
-.rw-1 { top: 20%; width: 32%; height: 1.5px; animation-duration: 5.8s; }
-.rw-2 { top: 32%; width: 44%; animation-duration: 6.8s; animation-delay: -1.6s; }
-.rw-3 { top: 44%; width: 38%; animation-duration: 5.4s; animation-delay: -3.1s; }
-.rw-4 { top: 56%; width: 52%; height: 2.5px; animation-duration: 7.2s; animation-delay: -0.9s; }
-.rw-5 { top: 68%; width: 46%; height: 2.5px; animation-duration: 6.2s; animation-delay: -4.2s; }
-.rw-6 { top: 80%; width: 60%; height: 3px; animation-duration: 7.8s; animation-delay: -2.4s; }
-.rw-7 { top: 38%; width: 28%; height: 1.5px; animation-duration: 4.9s; animation-delay: -2.8s; }
-
-.river-glints {
-  position: absolute;
-  inset: 0;
-}
-
-.river-glint {
-  position: absolute;
-  border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgba(255, 242, 198, 0.72) 0%, rgba(235, 192, 102, 0.25) 48%, transparent 76%);
-  animation: riverGlintPulse 3.6s ease-in-out infinite alternate;
-}
-
-.rg-1 { left: 26%; top: 26%; width: 46px; height: 10px; animation-duration: 3.1s; }
-.rg-2 { right: 26%; top: 28%; width: 44px; height: 10px; animation-duration: 3.8s; animation-delay: -1.1s; }
-.rg-3 { left: 42%; top: 52%; width: 62px; height: 12px; animation-duration: 4.2s; animation-delay: -2s; }
-.rg-4 { right: 34%; top: 72%; width: 54px; height: 11px; animation-duration: 3.5s; animation-delay: -0.7s; }
-
-@keyframes riverGlintPulse {
-  from { transform: scaleX(0.82); opacity: 0.34; }
-  to { transform: scaleX(1.24); opacity: 0.92; }
-}
-
-.river-mist {
-  position: absolute;
-  left: -12%;
-  right: -12%;
-  top: 4%;
-  height: 44%;
-  background: radial-gradient(ellipse 42% 58% at 22% 55%, rgba(250, 238, 214, 0.28) 0%, transparent 72%),
-              radial-gradient(ellipse 38% 54% at 78% 50%, rgba(250, 238, 214, 0.22) 0%, transparent 72%);
-  animation: mistDriftLeft 16s ease-in-out infinite alternate;
+  background: linear-gradient(180deg, rgba(28, 3, 6, 0.56) 0%, rgba(43, 5, 8, 0.24) 44%, rgba(24, 2, 5, 0.86) 100%);
 }
 
 .hero-fan {
@@ -1381,6 +1241,78 @@ body.cover-opened .hero-content > :nth-child(7) { animation-delay: 540ms; }
 @keyframes moonPulse {
   from { transform: translate(-50%, -50%) scale(0.94); opacity: 0.72; }
   to { transform: translate(-50%, -50%) scale(1.09); opacity: 1; }
+}
+
+.crane-flight {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.crane-svg {
+  position: absolute;
+  width: 68px;
+  height: auto;
+  left: -96px;
+  filter: drop-shadow(0 4px 10px rgba(24, 2, 5, 0.38));
+}
+
+.crane-1 {
+  top: 22%;
+  animation: craneGlide 16s linear infinite;
+}
+
+.crane-2 {
+  top: 64%;
+  width: 52px;
+  animation: craneGlide 22s linear infinite;
+  animation-delay: -9s;
+}
+
+.crane-venue {
+  top: 10%;
+  width: 62px;
+  animation: craneGlide 19s linear infinite;
+  animation-delay: -4s;
+}
+
+.crane-closing {
+  top: 20%;
+  width: 60px;
+  animation: craneGlide 18s linear infinite;
+  animation-delay: -6s;
+}
+
+.crane-wing {
+  transform-box: view-box;
+  transform-origin: 42px 28px;
+  animation: wingFlap 2.2s ease-in-out infinite alternate;
+}
+
+.crane-wing-back {
+  transform-box: view-box;
+  transform-origin: 54px 28px;
+  animation: wingFlapBack 2.2s ease-in-out infinite alternate;
+}
+
+@keyframes wingFlap {
+  from { transform: rotate(-6deg) scaleY(1); }
+  to { transform: rotate(8deg) scaleY(0.76); }
+}
+
+@keyframes wingFlapBack {
+  from { transform: rotate(6deg) scaleY(0.84); }
+  to { transform: rotate(-8deg) scaleY(1.04); }
+}
+
+@keyframes craneGlide {
+  0% { transform: translate3d(0, 14px, 0); opacity: 0; }
+  12% { opacity: 0.92; }
+  50% { transform: translate3d(280px, -16px, 0); opacity: 0.96; }
+  88% { opacity: 0.88; }
+  100% { transform: translate3d(580px, -42px, 0); opacity: 0; }
 }
 
 .quote-mark {
@@ -2250,19 +2182,17 @@ body.cover-opened .hero-content > :nth-child(7) { animation-delay: 540ms; }
   .spark-dots,
   .waterfall-stream,
   .waterfall-mist,
-  .pond-flow-band,
   .pond-ripple,
   .cover-mist,
-  .river-sheen,
-  .river-wave,
-  .river-glint,
-  .river-mist,
   .phoenix-flyer,
   .phoenix-img,
   .mist-layer,
   .moon-glow,
   .hero-img,
   .hero-fan,
+  .crane-svg,
+  .crane-wing,
+  .crane-wing-back,
   .rundown-card,
   .app-view,
   .lattice-frame .lattice-corner path,
