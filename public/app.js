@@ -7,7 +7,7 @@
   const EVENT_ISO = '2027-01-31T11:00:00+07:00';
   // Tempel URL Web App Google Apps Script di sini agar semua RSVP & Doa/Ucapan tersimpan otomatis di Google Sheets.
   // Panduan lengkap ada di file google-apps-script/Code.gs dan README.md.
-  const GOOGLE_SHEET_URL = '';
+  const GOOGLE_SHEET_URL = 'https://script.google.com/macros/s/AKfycbx3vbH-iOHTKhvgg9cXPPl3o1yPw86Bf5ViYEXmBby9YntGrufik0zZitt2nkd78uDp/exec';
 
   const coverGate = document.getElementById('coverGate');
   const openBtn = document.getElementById('openInvitationBtn');
