@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Engagement Day • Ninda &amp; Yusuf</title>
+  <meta name="description" content="Undangan digital dan konfirmasi kehadiran (RSVP) acara The Engagement of Aninnda Yunishinta &amp; Yusuf Wijaya, Minggu 31 Januari 2027 pukul 11.00 WIB di Hall Arunaya Resto Surabaya.">
+  <meta property="og:title" content="The Engagement of Ninda &amp; Yusuf">
+  <meta property="og:description" content="Minggu, 31 Januari 2027 · 11.00 WIB • Hall Arunaya Resto &amp; Cafe, Jl. Bengawan No. 57, Surabaya.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Great+Vibes&family=Noto+Serif+SC:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="cover-locked">
+  <!-- Background music extracted from the concept video -->
+  <audio id="bgMusic" src="/assets/audio/backsound.mp3" loop preload="metadata" aria-label="Musik latar Engagement Ninda dan Yusuf"></audio>
+
+  <!-- Subtle drifting golden dust & plum blossom petals canvas -->
+  <canvas id="goldMotes" aria-hidden="true"></canvas>
+
+  <!-- Mobile-First Portrait App Frame -->
+  <div class="app-shell">
+    <!-- =========================================================
+         OPENING PARTING DOORS & GOLDEN MOON-GATE REVEAL
+         ========================================================= -->
+    <div id="coverGate" class="cover-gate" role="dialog" aria-modal="true" aria-labelledby="coverTitle">
+      <div class="moongate-reveal" aria-hidden="true">
+        <img src="/assets/images/moongate-garden-portrait.jpg" alt="" class="moongate-bg" referrerPolicy="no-referrer">
+        <div class="moongate-veil"></div>
+        <div class="moongate-ring-wrap">
+          <svg class="moongate-svg" viewBox="0 0 400 400" fill="none">
+            <defs>
+              <linearGradient id="moonGold" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#f5e1b5"/>
+                <stop offset="50%" stop-color="#cfa355"/>
+                <stop offset="100%" stop-color="#9e722e"/>
+              </linearGradient>
+            </defs>
+            <path d="M-200 -200 H600 V600 H-200 Z M200 50 A150 150 0 1 0 200 350 A150 150 0 1 0 200 50 Z" fill="rgba(244,235,221,0.9)" fill-rule="evenodd"/>
+            <circle cx="200" cy="200" r="150" stroke="url(#moonGold)" stroke-width="8"/>
+            <circle cx="200" cy="200" r="134" stroke="url(#moonGold)" stroke-width="2" stroke-dasharray="10 6"/>
+            <circle cx="200" cy="200" r="164" stroke="url(#moonGold)" stroke-width="2"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="door-panel door-left" aria-hidden="true">
+        <img src="/assets/images/engagement-cover-portrait.jpg" alt="" class="door-img" referrerPolicy="no-referrer">
+        <div class="door-scrim"></div>
+        <div class="door-edge-trim door-edge-right"></div>
+      </div>
+      <div class="door-panel door-right" aria-hidden="true">
+        <img src="/assets/images/engagement-cover-portrait.jpg" alt="" class="door-img" referrerPolicy="no-referrer">
+        <div class="door-scrim"></div>
+        <div class="door-edge-trim door-edge-left"></div>
+      </div>
+
+      <!-- Ambient flying birds behind cover text (glide & flap gracefully across dark velvet sky) -->
+      <div class="cover-birds" aria-hidden="true">
+        <svg class="crane-svg cover-bird cover-bird-1" viewBox="0 0 110 56" fill="none">
+          <path class="crane-wing" d="M46 28 C38 14, 24 4, 10 2 C18 14, 28 24, 38 30" fill="rgba(252,243,224,0.88)"/>
+          <path d="M4 36 C18 32, 34 30, 50 28 C64 25, 78 18, 96 14 C86 22, 74 29, 58 33 C42 36, 22 37, 4 36 Z" fill="rgba(252,243,224,0.94)"/>
+          <path class="crane-wing-back" d="M52 28 C58 14, 68 8, 82 6 C72 16, 64 23, 56 30" fill="rgba(232,199,130,0.84)"/>
+          <circle cx="95" cy="14" r="2.2" fill="#d93844"/>
+        </svg>
+        <svg class="crane-svg cover-bird cover-bird-2" viewBox="0 0 110 56" fill="none">
+          <path class="crane-wing" d="M46 28 C38 14, 24 4, 10 2 C18 14, 28 24, 38 30" fill="rgba(252,243,224,0.78)"/>
+          <path d="M4 36 C18 32, 34 30, 50 28 C64 25, 78 18, 96 14 C86 22, 74 29, 58 33 C42 36, 22 37, 4 36 Z" fill="rgba(252,243,224,0.86)"/>
+          <path class="crane-wing-back" d="M52 28 C58 14, 68 8, 82 6 C72 16, 64 23, 56 30" fill="rgba(232,199,130,0.74)"/>
+          <circle cx="95" cy="14" r="2.2" fill="#d93844"/>
+        </svg>
+      </div>
+
+      <!-- Subtle flowing waterfall streaks, mist & shimmering golden pond ripples over bottom landscape -->
+      <div class="cover-water-fx" aria-hidden="true">
+        <div class="waterfall-zone">
+          <span class="waterfall-stream wf-1"></span>
+          <span class="waterfall-stream wf-2"></span>
+          <span class="waterfall-stream wf-3"></span>
+        </div>
+        <div class="waterfall-mist"></div>
+        <div class="pond-ripples">
+          <span class="pond-ripple pr-1"></span>
+          <span class="pond-ripple pr-2"></span>
+          <span class="pond-ripple pr-3"></span>
+          <span class="pond-ripple pr-4"></span>
+          <span class="pond-ripple pr-5"></span>
+        </div>
+        <div class="cover-mist"></div>
+      </div>
+
+      <div class="cover-inner">
+        <div class="medallion-wrap" aria-hidden="true">
+          <svg class="spark-ring-svg" viewBox="0 0 180 180" fill="none">
+            <defs>
+              <linearGradient id="sparkGold" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#fff6db"/>
+                <stop offset="50%" stop-color="#e5c47f"/>
+                <stop offset="100%" stop-color="#b98632"/>
+              </linearGradient>
+              <filter id="sparkGlow" x="-30%" y="-30%" width="160%" height="160%">
+                <feGaussianBlur stdDeviation="2.5" result="blur"/>
+                <feMerge>
+                  <feMergeNode in="blur"/>
+                  <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+              </filter>
+            </defs>
+            <circle cx="90" cy="90" r="68" stroke="rgba(207,163,85,0.42)" stroke-width="6" stroke-dasharray="8 6"/>
+            <circle cx="90" cy="90" r="73" stroke="rgba(246,228,184,0.36)" stroke-width="1.1"/>
+            <circle cx="90" cy="90" r="60" fill="rgba(72,7,14,0.88)" stroke="url(#sparkGold)" stroke-width="2.2"/>
+            <circle cx="90" cy="90" r="53" stroke="rgba(246,228,184,0.3)" stroke-width="0.9"/>
+            <g class="spark-orbit-group">
+              <circle class="spark-arc" cx="90" cy="90" r="76" stroke="url(#sparkGold)" stroke-width="3.2" stroke-linecap="round" transform="rotate(-90 90 90)"/>
+              <circle class="spark-head" cx="90" cy="14" r="3.6" fill="#fff9e6" filter="url(#sparkGlow)"/>
+            </g>
+            <g class="spark-dots" fill="#f9e6b2">
+              <circle cx="90" cy="8" r="2.2"/>
+              <circle cx="152" cy="36" r="1.8"/>
+              <circle cx="172" cy="90" r="2.2"/>
+              <circle cx="148" cy="148" r="1.8"/>
+              <circle cx="90" cy="172" r="2.2"/>
+              <circle cx="32" cy="146" r="1.8"/>
+              <circle cx="8" cy="90" r="2.2"/>
+              <circle cx="32" cy="34" r="1.8"/>
+            </g>
+          </svg>
+          <span class="medallion-glyph" lang="zh">囍</span>
+        </div>
+
+        <p class="eyebrow cover-eyebrow">The Engagement of</p>
+        <h1 id="coverTitle" class="cover-names">
+          <span>Ninda</span>
+          <span class="cover-amp">&amp;</span>
+          <span>Yusuf</span>
+        </h1>
+        <p class="cover-date">JAN &middot; 31 &middot; 2027</p>
+
+        <!-- Live Countdown on Cover -->
+        <div class="cover-countdown" aria-live="polite" aria-label="Hitung mundur menuju acara Engagement">
+          <div class="ccd-unit">
+            <span class="ccd-val" id="coverCdDays">00</span>
+            <span class="ccd-lbl">Hari</span>
+          </div>
+          <span class="ccd-sep" aria-hidden="true">:</span>
+          <div class="ccd-unit">
+            <span class="ccd-val" id="coverCdHours">00</span>
+            <span class="ccd-lbl">Jam</span>
+          </div>
+          <span class="ccd-sep" aria-hidden="true">:</span>
+          <div class="ccd-unit">
+            <span class="ccd-val" id="coverCdMinutes">00</span>
+            <span class="ccd-lbl">Menit</span>
+          </div>
+          <span class="ccd-sep" aria-hidden="true">:</span>
+          <div class="ccd-unit">
+            <span class="ccd-val" id="coverCdSeconds">00</span>
+            <span class="ccd-lbl">Detik</span>
+          </div>
+        </div>
+
+        <div class="cover-guest-wrap" id="coverGuestWrap" hidden>
+          <p class="cover-guest-label">Kepada Yth. Bapak/Ibu/Saudara/i</p>
+          <p class="cover-guest-name" id="coverGuestName"></p>
+        </div>
+
+        <button type="button" id="openInvitationBtn" class="btn-primary btn-cover">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+            <path d="M3 7l9 6 9-6"></path>
+          </svg>
+          <span>Buka Undangan</span>
+        </button>
+
+        <p class="cover-venue-note">11.00 AM &middot; Hall Arunaya Resto</p>
+      </div>
+    </div>
+
+    <!-- Compact floating audio toggle (top-right inside mobile frame) -->
+    <button
+      type="button"
+      id="audioToggleBtn"
+      class="audio-btn"
+      aria-label="Putar musik latar"
+      aria-pressed="false"
+    >
+      <span class="audio-icon" id="audioIconPlay" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="7 4 20 12 7 20 7 4"></polygon>
+        </svg>
+      </span>
+      <span class="audio-icon" id="audioIconPause" aria-hidden="true" hidden>
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="8" y1="5" x2="8" y2="19"></line>
+          <line x1="16" y1="5" x2="16" y2="19"></line>
+        </svg>
+      </span>
+    </button>
+
+    <!-- =========================================================
+         VIEW CONTAINER (Mobile-first focused views)
+         ========================================================= -->
+    <main id="viewContainer" class="views-wrap">
+      <!-- VIEW 1: AWAL (lands here after opening gate!) -->
+      <section id="view-awal" class="app-view is-active" role="tabpanel" aria-label="Halaman Awal">
+        <!-- Scene 1: Temple Gate Hero -->
+        <div class="hero-scene">
+          <div class="scene-bg" aria-hidden="true">
+            <img src="/assets/images/scene-hero-gate.jpg" alt="Gerbang istana klasik merah emas dengan tangga marmer dan bunga plum mekar" class="scene-img hero-img" referrerPolicy="no-referrer">
+            <div class="hero-scrim"></div>
+            <div class="mist-layer mist-a"></div>
+          </div>
+
+          <svg class="hero-fan hero-fan-left" viewBox="0 0 200 120" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="fanSilkL" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#8e131d"/>
+                <stop offset="100%" stop-color="#45060b"/>
+              </linearGradient>
+            </defs>
+            <path d="M12 114 A94 94 0 0 1 188 114 L100 114 Z" fill="url(#fanSilkL)" stroke="#e5c47f" stroke-width="1.6"/>
+            <path d="M26 114 A80 80 0 0 1 174 114" stroke="rgba(246,228,184,0.34)" stroke-width="1"/>
+            <path d="M100 114 L22 72 M100 114 L40 46 M100 114 L64 28 M100 114 L82 21 M100 114 L100 19 M100 114 L118 21 M100 114 L136 28 M100 114 L160 46 M100 114 L178 72" stroke="rgba(229,196,127,0.42)" stroke-width="1.1"/>
+            <circle cx="100" cy="112" r="6" fill="#e5c47f" stroke="#45060b" stroke-width="1.4"/>
+          </svg>
+          <svg class="hero-fan hero-fan-right" viewBox="0 0 200 120" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="fanSilkR" x1="1" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#8e131d"/>
+                <stop offset="100%" stop-color="#45060b"/>
+              </linearGradient>
+            </defs>
+            <path d="M12 114 A94 94 0 0 1 188 114 L100 114 Z" fill="url(#fanSilkR)" stroke="#e5c47f" stroke-width="1.6"/>
+            <path d="M26 114 A80 80 0 0 1 174 114" stroke="rgba(246,228,184,0.34)" stroke-width="1"/>
+            <path d="M100 114 L22 72 M100 114 L40 46 M100 114 L64 28 M100 114 L82 21 M100 114 L100 19 M100 114 L118 21 M100 114 L136 28 M100 114 L160 46 M100 114 L178 72" stroke="rgba(229,196,127,0.42)" stroke-width="1.1"/>
+            <circle cx="100" cy="112" r="6" fill="#e5c47f" stroke="#45060b" stroke-width="1.4"/>
+          </svg>
+
+          <div class="hero-content">
+            <p class="eyebrow">Together With Our Families</p>
+            <p class="hero-kicker">The Engagement of</p>
+            <h2 class="hero-title">
+              <span>Ninda</span>
+              <span class="hero-amp">&amp;</span>
+              <span>Yusuf</span>
+            </h2>
+            <p class="hero-date">JAN | 31 | 2027</p>
+            <p class="hero-sub">Minggu, 11.00 AM &middot; Hall Arunaya Resto</p>
+
+            <!-- Live Countdown -->
+            <div class="countdown-strip" aria-live="polite" aria-label="Hitung mundur menuju acara">
+              <div class="cd-unit">
+                <span class="cd-val" id="cdDays">00</span>
+                <span class="cd-lbl">Hari</span>
+              </div>
+              <span class="cd-sep" aria-hidden="true">&middot;</span>
+              <div class="cd-unit">
+                <span class="cd-val" id="cdHours">00</span>
+                <span class="cd-lbl">Jam</span>
+              </div>
+              <span class="cd-sep" aria-hidden="true">&middot;</span>
+              <div class="cd-unit">
+                <span class="cd-val" id="cdMinutes">00</span>
+                <span class="cd-lbl">Menit</span>
+              </div>
+              <span class="cd-sep" aria-hidden="true">&middot;</span>
+              <div class="cd-unit">
+                <span class="cd-val" id="cdSeconds">00</span>
+                <span class="cd-lbl">Detik</span>
+              </div>
+            </div>
+
+            <!-- Clear Quick Choice Buttons right on Halaman Awal -->
+            <div class="home-choices" aria-label="Pilih menu undangan">
+              <button type="button" class="choice-btn" data-go-view="lokasi">Lokasi</button>
+              <button type="button" class="choice-btn" data-go-view="rundown">Rundown</button>
+              <button type="button" class="choice-btn choice-btn-gold" data-go-view="rsvp">RSVP</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Scene 2: Moonlit Pine, Cranes & Gold Lattice Quote -->
+        <div class="quote-scene">
+          <div class="scene-bg" aria-hidden="true">
+            <img src="/assets/images/scene-moon-pine.jpg" alt="" class="scene-img quote-img" referrerPolicy="no-referrer">
+            <div class="quote-scrim"></div>
+            <div class="moon-glow"></div>
+            <div class="mist-layer mist-b"></div>
+          </div>
+
+          <div class="crane-flight" aria-hidden="true">
+            <svg class="crane-svg crane-1" viewBox="0 0 110 56" fill="none">
+              <path class="crane-wing" d="M46 28 C38 14, 24 4, 10 2 C18 14, 28 24, 38 30" fill="rgba(250,244,234,0.92)"/>
+              <path d="M4 36 C18 32, 34 30, 50 28 C64 25, 78 18, 96 14 C86 22, 74 29, 58 33 C42 36, 22 37, 4 36 Z" fill="rgba(250,244,234,0.96)"/>
+              <path class="crane-wing-back" d="M52 28 C58 14, 68 8, 82 6 C72 16, 64 23, 56 30" fill="rgba(232,199,130,0.82)"/>
+              <circle cx="95" cy="14" r="2.2" fill="#b82430"/>
+            </svg>
+            <svg class="crane-svg crane-2" viewBox="0 0 110 56" fill="none">
+              <path class="crane-wing" d="M46 28 C38 14, 24 4, 10 2 C18 14, 28 24, 38 30" fill="rgba(250,244,234,0.88)"/>
+              <path d="M4 36 C18 32, 34 30, 50 28 C64 25, 78 18, 96 14 C86 22, 74 29, 58 33 C42 36, 22 37, 4 36 Z" fill="rgba(250,244,234,0.92)"/>
+              <path class="crane-wing-back" d="M52 28 C58 14, 68 8, 82 6 C72 16, 64 23, 56 30" fill="rgba(232,199,130,0.78)"/>
+              <circle cx="95" cy="14" r="2.2" fill="#b82430"/>
+            </svg>
+          </div>
+
+          <div class="scene-pad">
+            <p class="quote-mark" aria-hidden="true">&ldquo;</p>
+            <div class="lattice-frame" data-animate-on-view>
+              <svg class="lattice-corner lattice-tl" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                <path d="M2 62V10H10V2H62M2 22H22V2M10 10H34V34H10V10ZM22 22V44H2" stroke="currentColor" stroke-width="1.8"/>
+              </svg>
+              <svg class="lattice-corner lattice-tr" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                <path d="M2 62V10H10V2H62M2 22H22V2M10 10H34V34H10V10ZM22 22V44H2" stroke="currentColor" stroke-width="1.8"/>
+              </svg>
+              <svg class="lattice-corner lattice-bl" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                <path d="M2 62V10H10V2H62M2 22H22V2M10 10H34V34H10V10ZM22 22V44H2" stroke="currentColor" stroke-width="1.8"/>
+              </svg>
+              <svg class="lattice-corner lattice-br" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                <path d="M2 62V10H10V2H62M2 22H22V2M10 10H34V34H10V10ZM22 22V44H2" stroke="currentColor" stroke-width="1.8"/>
+              </svg>
+
+              <p class="chinese-blessing" lang="zh">百年好合 &middot; 白头偕老</p>
+              <blockquote class="quote-text">
+                &ldquo;Dua hati yang disatukan dalam rasa saling menghormati, berjalan bersama dalam harmoni, menumbuhkan kasih yang teduh sepanjang masa.&rdquo;
+              </blockquote>
+              <p class="quote-sub">Harmoni Naga &amp; Phoenix</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Scene 3: Official Couple & Parents Card (Unrolling Imperial Scroll!) -->
+        <div class="scroll-scene">
+          <div class="scene-bg" aria-hidden="true">
+            <img src="/assets/images/scene-red-pagoda.jpg" alt="" class="scene-img pagoda-img" referrerPolicy="no-referrer">
+            <div class="pagoda-scrim"></div>
+            <div class="mist-layer mist-a"></div>
+          </div>
+
+          <div class="scene-pad scroll-inner">
+            <p class="scroll-crest" lang="zh" aria-hidden="true">囍</p>
+            <p class="scroll-intro">
+              Together with our families, we joyfully invite you to the engagement of:
+            </p>
+
+            <div class="imperial-scroll" data-animate-on-view>
+              <div class="scroll-rod scroll-rod-top" aria-hidden="true">
+                <span class="rod-cap"></span>
+                <span class="rod-bar"></span>
+                <span class="rod-cap"></span>
+              </div>
+
+              <div class="scroll-unroll">
+                <div class="scroll-body">
+                  <div class="couple-block">
+                    <p class="couple-script">Aninnda Yunishinta</p>
+                    <p class="couple-parents-label">The Daughter of</p>
+                    <p class="couple-parents">
+                      <strong>Mr. Lauw Tjoe Hay (+)</strong><br>
+                      &amp; <strong>Mrs. Kwee Kiem Hwa</strong>
+                    </p>
+                  </div>
+
+                  <div class="couple-divider" aria-hidden="true">
+                    <span class="divider-line"></span>
+                    <span class="divider-amp">&amp;</span>
+                    <span class="divider-line"></span>
+                  </div>
+
+                  <div class="couple-block">
+                    <p class="couple-script">Yusuf Wijaya</p>
+                    <p class="couple-parents-label">The Son of</p>
+                    <p class="couple-parents">
+                      <strong>Mr. Tan Tjin Te</strong><br>
+                      &amp; <strong>Mrs. Tan Sioe Kwan (+)</strong>
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="scroll-rod scroll-rod-bottom" aria-hidden="true">
+                <span class="rod-cap"></span>
+                <span class="rod-bar"></span>
+                <span class="rod-cap"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Scene 4: Moonlit Closing & Official Family Credits -->
+        <div class="closing-scene">
+          <div class="scene-bg" aria-hidden="true">
+            <img src="/assets/images/scene-moon-pine.jpg" alt="" class="scene-img closing-img" referrerPolicy="no-referrer">
+            <div class="closing-scrim"></div>
+            <div class="moon-glow moon-glow-closing"></div>
+            <div class="mist-layer mist-b"></div>
+          </div>
+
+          <div class="crane-flight" aria-hidden="true">
+            <svg class="crane-svg crane-closing" viewBox="0 0 110 56" fill="none">
+              <path class="crane-wing" d="M46 28 C38 14, 24 4, 10 2 C18 14, 28 24, 38 30" fill="rgba(250,244,234,0.9)"/>
+              <path d="M4 36 C18 32, 34 30, 50 28 C64 25, 78 18, 96 14 C86 22, 74 29, 58 33 C42 36, 22 37, 4 36 Z" fill="rgba(250,244,234,0.94)"/>
+              <path class="crane-wing-back" d="M52 28 C58 14, 68 8, 82 6 C72 16, 64 23, 56 30" fill="rgba(232,199,130,0.8)"/>
+              <circle cx="95" cy="14" r="2.2" fill="#b82430"/>
+            </svg>
+          </div>
+
+          <div class="scene-pad closing-inner">
+            <p class="closing-text">
+              Request the honour of your presence and blessing at our engagement celebration.
+            </p>
+            <p class="closing-label">With love,</p>
+            <div class="closing-families">
+              <p>Mr. Lauw Tjoe Hay (+) &amp; Mrs. Kwee Kiem Hwa Family</p>
+              <p>Mr. Tan Tjin Te &amp; Mrs. Tan Sioe Kwan (+) Family</p>
+            </div>
+            <p class="closing-names">Ninda &amp; Yusuf</p>
+
+            <div class="closing-actions">
+              <button type="button" class="choice-btn" data-go-view="lokasi">Lokasi</button>
+              <button type="button" class="choice-btn" data-go-view="rundown">Rundown</button>
+              <button type="button" class="choice-btn choice-btn-gold" data-go-view="rsvp">RSVP</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: LOKASI (Official Hall Arunaya Resto, Jl. Bengawan No. 57) -->
+      <section id="view-lokasi" class="app-view" role="tabpanel" aria-label="Lokasi Acara" hidden>
+        <div class="view-backdrop-page venue-view">
+          <div class="scene-bg" aria-hidden="true">
+            <img src="/assets/images/scene-misty-cranes.jpg" alt="" class="scene-img venue-bg-img" referrerPolicy="no-referrer">
+            <div class="venue-scrim"></div>
+            <div class="mist-layer mist-a"></div>
+          </div>
+
+          <div class="crane-flight" aria-hidden="true">
+            <svg class="crane-svg crane-venue" viewBox="0 0 110 56" fill="none">
+              <path class="crane-wing" d="M46 28 C38 14, 24 4, 10 2 C18 14, 28 24, 38 30" fill="rgba(250,244,234,0.92)"/>
+              <path d="M4 36 C18 32, 34 30, 50 28 C64 25, 78 18, 96 14 C86 22, 74 29, 58 33 C42 36, 22 37, 4 36 Z" fill="rgba(250,244,234,0.95)"/>
+              <path class="crane-wing-back" d="M52 28 C58 14, 68 8, 82 6 C72 16, 64 23, 56 30" fill="rgba(232,199,130,0.8)"/>
+              <circle cx="95" cy="14" r="2.2" fill="#b82430"/>
+            </svg>
+          </div>
+
+          <div class="view-inner">
+            <p class="eyebrow view-eyebrow">Save The Date</p>
+            <h2 class="view-title">Lokasi Acara</h2>
+
+            <div class="date-card">
+              <div class="date-card-frame">
+                <p class="date-kicker">Save The Date</p>
+
+                <div class="date-lockup">
+                  <span class="date-side">Jan</span>
+                  <span class="date-day">31</span>
+                  <span class="date-side">2027</span>
+                </div>
+
+                <div class="thin-divider" aria-hidden="true"></div>
+
+                <div class="detail-row">
+                  <p class="detail-label">Minggu</p>
+                  <p class="detail-value">11.00 AM (WIB)</p>
+                </div>
+
+                <div class="detail-row">
+                  <p class="detail-label">Venue</p>
+                  <h3 class="venue-name">Hall Arunaya Resto</h3>
+                  <p class="venue-address">
+                    Arunaya Resto &amp; Cafe<br>
+                    Jl. Bengawan No. 57, Darmo,<br>
+                    Kec. Wonokromo, Surabaya, Jawa Timur 60241
+                  </p>
+                </div>
+
+                <div class="venue-actions">
+                  <a
+                    href="https://www.google.com/maps/search/?api=1&query=Arunaya+Resto+%26+Cafe+Jl.+Bengawan+No.+57+Darmo+Surabaya"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn-dark"
+                  >
+                    Buka di Google Maps
+                  </a>
+                  <button type="button" id="downloadIcsBtn" class="btn-outline-dark">
+                    Simpan ke Kalender
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="map-box">
+              <iframe
+                title="Peta lokasi Hall Arunaya Resto Surabaya"
+                src="https://maps.google.com/maps?q=Arunaya+Resto,+Jl.+Bengawan+No.+57,+Darmo,+Surabaya&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowfullscreen
+              ></iframe>
+            </div>
+
+            <div class="view-next-row">
+              <button type="button" class="choice-btn" data-go-view="rundown">Lihat Rundown</button>
+              <button type="button" class="choice-btn choice-btn-gold" data-go-view="rsvp">Lanjut ke RSVP</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: RUNDOWN (Starts 11.00 WIB, cohesive crimson-gold theme, Pengalungan ceremony) -->
+      <section id="view-rundown" class="app-view" role="tabpanel" aria-label="Rundown Acara" hidden>
+        <div class="view-backdrop-page rundown-view">
+          <div class="scene-bg" aria-hidden="true">
+            <img src="/assets/images/scene-red-pagoda.jpg" alt="" class="scene-img rundown-bg-img" referrerPolicy="no-referrer">
+            <div class="rundown-scrim"></div>
+            <div class="mist-layer mist-b"></div>
+          </div>
+
+          <div class="view-inner">
+            <p class="eyebrow view-eyebrow">Minggu, 31 Januari 2027</p>
+            <h2 class="view-title">Rundown Acara</h2>
+            <p class="view-lead">Rangkaian acara Engagement Ninda &amp; Yusuf di Hall Arunaya Resto Surabaya mulai pukul 11.00 WIB.</p>
+
+            <div class="rundown-cards">
+              <article class="rundown-card">
+                <div class="rc-media">
+                  <img src="/assets/images/rundown-welcome-tea.jpg" alt="Ilustrasi gerbang penyambutan tamu dengan lampion hangat dan set teh keramik" class="rc-img" referrerPolicy="no-referrer">
+                </div>
+                <div class="rc-body">
+                  <p class="rc-time">11.00 WIB</p>
+                  <h3 class="rc-title">Penyambutan Tamu</h3>
+                  <p class="rc-desc">Registrasi kehadiran dengan kode QR undangan, sajian teh penyambutan, dan sapa hangat bersama kedua keluarga.</p>
+                </div>
+              </article>
+
+              <article class="rundown-card">
+                <div class="rc-media">
+                  <img src="/assets/images/rundown-seserahan-boxes.jpg" alt="Ilustrasi kotak seserahan merah tua berhiaskan pita emas dan bunga peony" class="rc-img" referrerPolicy="no-referrer">
+                </div>
+                <div class="rc-body">
+                  <p class="rc-time">11.30 WIB</p>
+                  <h3 class="rc-title">Prosesi Seserahan</h3>
+                  <p class="rc-desc">Penyerahan hantaran tanda kasih sebagai simbol kehormatan, doa restu, dan penyatuan kedua keluarga besar.</p>
+                </div>
+              </article>
+
+              <article class="rundown-card">
+                <div class="rc-media">
+                  <img src="/assets/images/rundown-pengalungan.jpg" alt="Ilustrasi kalung emas tradisional dalam kotak beludru merah tua beralaskan sutra gading dan bunga plum" class="rc-img" referrerPolicy="no-referrer">
+                </div>
+                <div class="rc-body">
+                  <p class="rc-time">12.15 WIB</p>
+                  <h3 class="rc-title">Prosesi Pengalungan &amp; Doa Bersama</h3>
+                  <p class="rc-desc">Prosesi pengalungan kalung emas sebagai simbol kasih, penghormatan, dan restu kedua keluarga besar bagi Ninda dan Yusuf.</p>
+                </div>
+              </article>
+
+              <article class="rundown-card">
+                <div class="rc-media">
+                  <img src="/assets/images/rundown-banquet-feast.jpg" alt="Ilustrasi meja jamuan makan siang elegan bernuansa gading, merah tua, dan emas" class="rc-img" referrerPolicy="no-referrer">
+                </div>
+                <div class="rc-body">
+                  <p class="rc-time">13.00 WIB</p>
+                  <h3 class="rc-title">Santap Siang &amp; Foto Bersama</h3>
+                  <p class="rc-desc">Menikmati jamuan siang di Hall Arunaya Resto Surabaya sekaligus mengabadikan momen kebersamaan.</p>
+                </div>
+              </article>
+            </div>
+
+            <div class="view-next-row">
+              <button type="button" class="choice-btn" data-go-view="lokasi">Cek Lokasi</button>
+              <button type="button" class="choice-btn choice-btn-gold" data-go-view="rsvp">Konfirmasi RSVP</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: RSVP & DOA / UCAPAN -->
+      <section id="view-rsvp" class="app-view" role="tabpanel" aria-label="Konfirmasi RSVP" hidden>
+        <div class="view-backdrop-page rsvp-view">
+          <div class="scene-bg" aria-hidden="true">
+            <img src="/assets/images/scene-hero-gate.jpg" alt="" class="scene-img rsvp-bg-img" referrerPolicy="no-referrer">
+            <div class="rsvp-scrim"></div>
+          </div>
+          <div class="view-inner">
+            <p class="eyebrow view-eyebrow">Konfirmasi Kehadiran</p>
+            <h2 class="view-title">RSVP &amp; Ucapan</h2>
+            <p class="view-lead">Mohon konfirmasikan kehadiran Anda sebelum acara pada 31 Januari 2027 pukul 11.00 AM (WIB).</p>
+
+            <div id="rsvpFormCard" class="rsvp-panel">
+              <form id="rsvpForm" class="rsvp-form" novalidate>
+                <div class="field-group">
+                  <label for="guestName">Nama Lengkap</label>
+                  <input type="text" id="guestName" name="guestName" placeholder="Masukkan nama lengkap Anda" required autocomplete="name">
+                  <p class="field-error" id="nameError" role="alert"></p>
+                </div>
+
+                <fieldset class="field-group">
+                  <legend>Apakah Anda berkenan hadir?</legend>
+                  <div class="segmented-attendance" role="radiogroup" aria-label="Status kehadiran">
+                    <label class="seg-option">
+                      <input type="radio" name="attendance" value="Hadir" checked>
+                      <span>Hadir</span>
+                    </label>
+                    <label class="seg-option">
+                      <input type="radio" name="attendance" value="Tidak Hadir">
+                      <span>Tidak Hadir</span>
+                    </label>
+                  </div>
+                </fieldset>
+
+                <div class="field-group" id="guestCountGroup">
+                  <label for="guestCount">Jumlah Tamu (termasuk Anda)</label>
+                  <div class="stepper-row">
+                    <button type="button" class="stepper-btn" id="decGuestBtn" aria-label="Kurangi jumlah tamu">&minus;</button>
+                    <input type="number" id="guestCount" name="guestCount" value="1" min="1" max="5" inputmode="numeric" readonly>
+                    <button type="button" class="stepper-btn" id="incGuestBtn" aria-label="Tambah jumlah tamu">+</button>
+                    <span class="stepper-hint">Maks. 5 tamu</span>
+                  </div>
+                </div>
+
+                <div class="field-group">
+                  <label for="guestMessage">Doa &amp; Ucapan (opsional)</label>
+                  <textarea id="guestMessage" name="guestMessage" rows="4" maxlength="400" placeholder="Tuliskan doa dan harapan untuk Ninda &amp; Yusuf..."></textarea>
+                </div>
+
+                <button type="submit" class="btn-primary btn-submit">Kirim Konfirmasi</button>
+              </form>
+            </div>
+
+            <div id="rsvpPassCard" class="rsvp-panel pass-panel" hidden>
+              <div id="passAttending" hidden>
+                <p class="eyebrow">Terima Kasih</p>
+                <h3 class="pass-title">Kehadiran Anda Tercatat</h3>
+                <p class="pass-subtitle">
+                  Kami menantikan kehadiran <strong id="passGuestName"></strong>
+                  (<span id="passGuestCount"></span> tamu) di Hall Arunaya Resto, Surabaya.
+                </p>
+
+                <div class="pass-ticket">
+                  <div class="qr-box">
+                    <img id="passQrImage" src="" alt="QR Code Undangan" width="160" height="160" hidden>
+                    <div id="passQrFallback" class="qr-fallback" aria-hidden="true">QR</div>
+                  </div>
+                  <div class="ticket-meta">
+                    <p class="ticket-label">Kode Undangan</p>
+                    <p class="ticket-code" id="passCode">ENG-2027-0000</p>
+                    <p class="ticket-event">Minggu, 31 Jan 2027 &middot; 11.00 AM</p>
+                    <button type="button" id="copyCodeBtn" class="btn-outline-dark btn-sm">Salin Kode</button>
+                    <span class="copy-feedback" id="copyFeedback" role="status" aria-live="polite"></span>
+                  </div>
+                </div>
+              </div>
+
+              <div id="passDeclined" hidden>
+                <p class="eyebrow">Terima Kasih</p>
+                <h3 class="pass-title">Konfirmasi Diterima</h3>
+                <p class="pass-subtitle">
+                  Terima kasih telah memberi kabar, <strong id="declinedGuestName"></strong>. Semoga kita dapat bersua di kesempatan bahagia lainnya.
+                </p>
+                <p class="chinese-blessing pass-blessing" lang="zh">百年好合 &middot; 白头偕老</p>
+              </div>
+
+              <div class="pass-actions">
+                <button type="button" id="editRsvpBtn" class="btn-ghost">Ubah Konfirmasi</button>
+              </div>
+            </div>
+
+            <div class="wishes-block">
+              <h3 class="wishes-heading">Doa &amp; Ucapan</h3>
+              <div id="wishesEmpty" class="wishes-empty">
+                <p>Belum ada ucapan tertulis. Kirimkan doa terbaik Anda melalui formulir RSVP di atas.</p>
+              </div>
+              <ul id="wishesList" class="wishes-list" hidden></ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Fixed Mobile Bottom Navigation Bar (Awal · Lokasi · Rundown · RSVP) -->
+    <nav id="bottomNav" class="bottom-nav" role="tablist" aria-label="Navigasi undangan">
+      <button type="button" class="bnav-btn is-active" role="tab" aria-selected="true" data-view="awal">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 10.5L12 3l9 7.5"></path>
+          <path d="M5 9.5V20h14V9.5"></path>
+        </svg>
+        <span>Awal</span>
+      </button>
+
+      <button type="button" class="bnav-btn" role="tab" aria-selected="false" data-view="lokasi">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 21s7-6.2 7-11.5a7 7 0 1 0-14 0C5 14.8 12 21 12 21z"></path>
+          <circle cx="12" cy="9.5" r="2.5"></circle>
+        </svg>
+        <span>Lokasi</span>
+      </button>
+
+      <button type="button" class="bnav-btn" role="tab" aria-selected="false" data-view="rundown">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"></circle>
+          <path d="M12 7v5l3 2"></path>
+        </svg>
+        <span>Rundown</span>
+      </button>
+
+      <button type="button" class="bnav-btn" role="tab" aria-selected="false" data-view="rsvp">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+          <path d="M3 7l9 6 9-6"></path>
+        </svg>
+        <span>RSVP</span>
+      </button>
+    </nav>
+  </div>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>

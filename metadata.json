@@ -1,0 +1,8 @@
+{
+  "name": "Tingjing Day • Anninda & Yusuf",
+  "description": "Undangan digital dan konfirmasi kehadiran (RSVP) acara The Engagement of Aninnda Yunishinta & Yusuf Wijaya, Minggu 31 Januari 2027 pukul 11.00 WIB di Hall Arunaya Resto Surabaya.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
