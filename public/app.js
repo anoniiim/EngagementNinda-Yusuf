@@ -11,6 +11,10 @@
 
   const coverGate = document.getElementById('coverGate');
   const openBtn = document.getElementById('openInvitationBtn');
+  const openBtnLabel = document.getElementById('openInvitationLabel');
+  const pinGateWrap = document.getElementById('pinGateWrap');
+  const guestPinInput = document.getElementById('guestPinInput');
+  const pinError = document.getElementById('pinError');
   const coverGuestWrap = document.getElementById('coverGuestWrap');
   const coverGuestName = document.getElementById('coverGuestName');
 
@@ -43,6 +47,7 @@
   const attendanceInputs = Array.from(document.querySelectorAll('input[name="attendance"]'));
   const guestCountGroup = document.getElementById('guestCountGroup');
   const guestCountInput = document.getElementById('guestCount');
+  const guestMaxHint = document.getElementById('guestMaxHint');
   const decGuestBtn = document.getElementById('decGuestBtn');
   const incGuestBtn = document.getElementById('incGuestBtn');
   const guestMessageInput = document.getElementById('guestMessage');
@@ -67,16 +72,31 @@
   let isEditingExisting = false;
   let lastSubmittedRecord = null;
   let remoteWishes = [];
+  let hasLoadedRemoteWishes = false;
+  let wishesFetchFailed = false;
+  let isFetchingWishes = false;
+  let wishesSyncVersion = 0;
+  let wishesPollTimer = null;
+  let verifiedGuest = null;
+  let maxGuestsAllowed = 5;
+  const USE_REMOTE_WISHES = Boolean(GOOGLE_SHEET_URL);
 
   /* -----------------------------------------------------------------------
-     1. Optional ?to= Guest Name Greeting (safely rendered via textContent)
+     1. Optional ?to= Guest Name & ?pin= Prefill (safely rendered via textContent)
      ----------------------------------------------------------------------- */
   const params = new URLSearchParams(window.location.search);
   const invitedName = (params.get('to') || '').trim();
+  const invitedPin = (params.get('pin') || '').trim().toUpperCase();
   if (invitedName) {
     coverGuestName.textContent = invitedName.slice(0, 80);
     coverGuestWrap.hidden = false;
     guestNameInput.value = invitedName.slice(0, 80);
+  }
+  if (invitedPin && guestPinInput) {
+    guestPinInput.value = invitedPin.slice(0, 24);
+  }
+  if (!USE_REMOTE_WISHES && pinGateWrap) {
+    pinGateWrap.hidden = true;
   }
 
   /* -----------------------------------------------------------------------
@@ -98,6 +118,10 @@
     });
 
     window.scrollTo({ top: 0, behavior: 'auto' });
+
+    if (validId === 'rsvp' && typeof fetchWishesFromSheet === 'function') {
+      fetchWishesFromSheet();
+    }
   }
 
   bottomNavBtns.forEach((btn) => {
@@ -180,7 +204,39 @@
      4. Opening Parting Doors & Golden Moon-Gate Sequence -> Lands on AWAL
      ----------------------------------------------------------------------- */
   let gateStarted = false;
-  openBtn.addEventListener('click', () => {
+  let isVerifyingPin = false;
+
+  function showPinError(message) {
+    if (!pinError) return;
+    pinError.textContent = message;
+    pinError.hidden = false;
+    if (pinGateWrap) {
+      pinGateWrap.classList.remove('is-shaking');
+      // Force reflow so repeat errors re-trigger the shake animation
+      void pinGateWrap.offsetWidth;
+      pinGateWrap.classList.add('is-shaking');
+    }
+  }
+
+  function clearPinError() {
+    if (!pinError) return;
+    pinError.textContent = '';
+    pinError.hidden = true;
+  }
+
+  function applyGuestQuota(limit) {
+    const safeLimit = Math.min(10, Math.max(1, Number(limit) || 5));
+    maxGuestsAllowed = safeLimit;
+    guestCountInput.max = String(safeLimit);
+    if ((Number(guestCountInput.value) || 1) > safeLimit) {
+      guestCountInput.value = String(safeLimit);
+    }
+    if (guestMaxHint) {
+      guestMaxHint.textContent = `Maks. ${safeLimit} tamu`;
+    }
+  }
+
+  function openGateDoors() {
     if (gateStarted) return;
     gateStarted = true;
 
@@ -214,7 +270,103 @@
       document.body.classList.add('cover-opened');
       window.scrollTo({ top: 0, behavior: 'auto' });
     }, 1620);
-  });
+  }
+
+  async function verifyPinAndOpen() {
+    if (gateStarted || isVerifyingPin) return;
+
+    if (!USE_REMOTE_WISHES) {
+      openGateDoors();
+      return;
+    }
+
+    const pin = (guestPinInput ? guestPinInput.value : '').trim().toUpperCase();
+    if (!pin) {
+      showPinError('Mohon masukkan PIN undangan Anda terlebih dahulu.');
+      if (guestPinInput) guestPinInput.focus();
+      return;
+    }
+
+    clearPinError();
+    isVerifyingPin = true;
+    openBtn.disabled = true;
+    if (guestPinInput) guestPinInput.disabled = true;
+    if (openBtnLabel) openBtnLabel.textContent = 'Memeriksa PIN...';
+
+    try {
+      const separator = GOOGLE_SHEET_URL.includes('?') ? '&' : '?';
+      const url = `${GOOGLE_SHEET_URL}${separator}action=verify&pin=${encodeURIComponent(pin)}&_t=${Date.now()}`;
+      const res = await fetch(url, {
+        method: 'GET',
+        redirect: 'follow',
+        cache: 'no-store',
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const rawText = await res.text();
+      let data = null;
+      try {
+        data = JSON.parse(rawText);
+      } catch {
+        throw new Error('INVALID_JSON');
+      }
+
+      if (!data || data.ok !== true || !data.guest) {
+        if (data && data.ok === true && !data.guest) {
+          throw new Error('OUTDATED_SCRIPT');
+        }
+        showPinError((data && data.error) ? String(data.error) : 'PIN tidak terdaftar. Periksa kembali PIN Anda.');
+        return;
+      }
+
+      verifiedGuest = data.guest;
+      applyGuestQuota(data.guest.maxGuests);
+
+      if (data.guest.name) {
+        coverGuestName.textContent = data.guest.name;
+        coverGuestWrap.hidden = false;
+        guestNameInput.value = data.guest.name;
+      }
+
+      if (Array.isArray(data.wishes)) {
+        wishesSyncVersion += 1;
+        remoteWishes = data.wishes;
+        hasLoadedRemoteWishes = true;
+        wishesFetchFailed = false;
+        renderWishes();
+      }
+
+      openGateDoors();
+      startWishesPolling();
+    } catch (err) {
+      const isScriptIssue = err && (err.message === 'INVALID_JSON' || err.message === 'OUTDATED_SCRIPT');
+      showPinError(
+        isScriptIssue
+          ? 'Sistem PIN di Spreadsheet belum diperbarui. Pastikan google-apps-script/Code.gs terbaru sudah di-deploy.'
+          : 'Tidak dapat memverifikasi PIN saat ini. Periksa koneksi internet Anda lalu coba lagi.'
+      );
+    } finally {
+      isVerifyingPin = false;
+      if (!gateStarted) {
+        openBtn.disabled = false;
+        if (guestPinInput) guestPinInput.disabled = false;
+        if (openBtnLabel) openBtnLabel.textContent = 'Buka Undangan';
+      }
+    }
+  }
+
+  openBtn.addEventListener('click', verifyPinAndOpen);
+
+  if (guestPinInput) {
+    guestPinInput.addEventListener('input', () => {
+      clearPinError();
+    });
+    guestPinInput.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        verifyPinAndOpen();
+      }
+    });
+  }
 
   /* -----------------------------------------------------------------------
      5. Ambient Gold Dust & Plum Blossom Petals
@@ -449,7 +601,7 @@
   });
 
   incGuestBtn.addEventListener('click', () => {
-    guestCountInput.value = String(Math.min(5, (Number(guestCountInput.value) || 1) + 1));
+    guestCountInput.value = String(Math.min(maxGuestsAllowed, (Number(guestCountInput.value) || 1) + 1));
   });
 
   function renderQr(code) {
@@ -522,24 +674,42 @@
     rsvpSyncStatus.classList.toggle('is-error', isError);
   }
 
-  function mergeWishes(primary, secondary) {
-    const map = new Map();
-    [...primary, ...secondary].forEach((wish) => {
+  function sanitizeWishes(list) {
+    if (!Array.isArray(list)) return [];
+    const seen = new Set();
+    const cleaned = [];
+    list.forEach((wish) => {
       if (!wish || !wish.name || !wish.message) return;
       const key = wish.code || `${wish.name}|${wish.message}|${wish.createdAt || ''}`;
-      if (!map.has(key)) {
-        map.set(key, wish);
-      }
+      if (seen.has(key)) return;
+      seen.add(key);
+      cleaned.push(wish);
     });
-    return Array.from(map.values())
-      .sort((a, b) => new Date(b.createdAt || 0).getTime() - new Date(a.createdAt || 0).getTime())
-      .slice(0, 100);
+    return cleaned.slice(0, 100);
+  }
+
+  function setEmptyWishesText(message) {
+    const p = wishesEmpty.querySelector('p');
+    if (p) {
+      p.textContent = message;
+    } else {
+      wishesEmpty.textContent = message;
+    }
   }
 
   function renderWishes() {
-    const localWishes = readJson(STORAGE_KEY_WISHES, []);
-    const wishes = mergeWishes(remoteWishes, Array.isArray(localWishes) ? localWishes : []);
+    const wishes = USE_REMOTE_WISHES
+      ? sanitizeWishes(remoteWishes)
+      : sanitizeWishes(readJson(STORAGE_KEY_WISHES, []));
+
     if (wishes.length === 0) {
+      if (USE_REMOTE_WISHES && !hasLoadedRemoteWishes) {
+        setEmptyWishesText('Memuat doa & ucapan...');
+      } else if (USE_REMOTE_WISHES && wishesFetchFailed) {
+        setEmptyWishesText('Doa & ucapan belum dapat dimuat saat ini. Coba beberapa saat lagi.');
+      } else {
+        setEmptyWishesText('Belum ada ucapan tertulis. Kirimkan doa terbaik Anda melalui formulir RSVP di atas.');
+      }
       wishesEmpty.hidden = false;
       wishesList.hidden = true;
       wishesList.replaceChildren();
@@ -592,27 +762,65 @@
   }
 
   async function fetchWishesFromSheet() {
-    if (!GOOGLE_SHEET_URL) return;
+    if (!USE_REMOTE_WISHES || !verifiedGuest || !verifiedGuest.pin || isFetchingWishes) return;
+    isFetchingWishes = true;
+    const versionAtStart = wishesSyncVersion;
     try {
-      const res = await fetch(`${GOOGLE_SHEET_URL}?action=list`, {
-        method: 'GET',
-        redirect: 'follow',
-      });
-      if (!res.ok) return;
+      const separator = GOOGLE_SHEET_URL.includes('?') ? '&' : '?';
+      const res = await fetch(
+        `${GOOGLE_SHEET_URL}${separator}action=list&pin=${encodeURIComponent(verifiedGuest.pin)}&_t=${Date.now()}`,
+        {
+          method: 'GET',
+          redirect: 'follow',
+          cache: 'no-store',
+        }
+      );
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const rawText = await res.text();
       const data = JSON.parse(rawText);
-      if (data && data.ok !== false && Array.isArray(data.wishes)) {
+      if (!data || data.ok === false || !Array.isArray(data.wishes)) {
+        throw new Error('INVALID_RESPONSE');
+      }
+      if (versionAtStart === wishesSyncVersion) {
         remoteWishes = data.wishes;
+        hasLoadedRemoteWishes = true;
+        wishesFetchFailed = false;
         renderWishes();
       }
     } catch {
-      // Tetap tampilkan ucapan lokal jika sedang offline atau skrip belum siap
+      if (versionAtStart === wishesSyncVersion) {
+        hasLoadedRemoteWishes = true;
+        if (remoteWishes.length === 0) {
+          wishesFetchFailed = true;
+        }
+        renderWishes();
+      }
+    } finally {
+      isFetchingWishes = false;
     }
   }
 
+  function isRsvpViewVisible() {
+    const rsvpView = document.getElementById('view-rsvp');
+    return Boolean(rsvpView && !rsvpView.hidden && document.visibilityState === 'visible');
+  }
+
+  function startWishesPolling() {
+    if (!USE_REMOTE_WISHES || wishesPollTimer) return;
+    wishesPollTimer = window.setInterval(() => {
+      if (isRsvpViewVisible()) {
+        fetchWishesFromSheet();
+      }
+    }, 8000);
+  }
+
   async function syncToSheet(record, mode) {
-    if (!GOOGLE_SHEET_URL) {
+    if (!USE_REMOTE_WISHES) {
       setSyncStatus('Tersimpan di perangkat ini. Hubungkan URL Google Spreadsheet di public/app.js agar data terkumpul online.');
+      return;
+    }
+    if (!verifiedGuest || !verifiedGuest.pin) {
+      setSyncStatus('PIN undangan belum terverifikasi. Muat ulang halaman dan masukkan PIN Anda.', true);
       return;
     }
     setSyncStatus('Menyimpan ke Spreadsheet...');
@@ -620,6 +828,7 @@
       const res = await fetch(GOOGLE_SHEET_URL, {
         method: 'POST',
         redirect: 'follow',
+        cache: 'no-store',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify({
           timestamp: record.updatedAt,
@@ -628,6 +837,7 @@
           attendance: record.attendance,
           guests: record.guests,
           message: record.message,
+          pin: verifiedGuest.pin,
           mode,
         }),
       });
@@ -642,17 +852,26 @@
       if (!data || data.ok !== true) {
         throw new Error((data && data.error) ? String(data.error) : 'SYNC_REJECTED');
       }
+      wishesSyncVersion += 1;
       if (Array.isArray(data.wishes)) {
         remoteWishes = data.wishes;
+        hasLoadedRemoteWishes = true;
+        wishesFetchFailed = false;
         renderWishes();
+      } else {
+        fetchWishesFromSheet();
       }
       setSyncStatus('Data RSVP & ucapan berhasil tersimpan di Google Spreadsheet.');
     } catch (err) {
       const isBadScript = err && err.message === 'INVALID_JSON';
+      const customMsg =
+        err && err.message && err.message !== 'INVALID_JSON' && err.message !== 'SYNC_REJECTED' && !err.message.startsWith('HTTP ')
+          ? err.message
+          : '';
       setSyncStatus(
         isBadScript
-          ? 'Gagal menyimpan ke Spreadsheet: skrip Apps Script belum terpasang atau belum di-deploy versi baru. Data tetap tersimpan di perangkat ini.'
-          : 'Gagal terhubung ke Spreadsheet saat ini. Data tetap tersimpan aman di perangkat ini.',
+          ? 'Gagal menyimpan ke Spreadsheet: skrip Apps Script belum terpasang atau belum di-deploy versi baru.'
+          : customMsg || 'Gagal terhubung ke Spreadsheet saat ini. Silakan coba kirim ulang.',
         true
       );
     }
@@ -669,7 +888,7 @@
     nameError.textContent = '';
 
     const attendance = getSelectedAttendance();
-    const guests = attendance === 'Hadir' ? Math.min(5, Math.max(1, Number(guestCountInput.value) || 1)) : 0;
+    const guests = attendance === 'Hadir' ? Math.min(maxGuestsAllowed, Math.max(1, Number(guestCountInput.value) || 1)) : 0;
     const message = guestMessageInput.value.trim();
 
     const mode = isEditingExisting && lastSubmittedRecord && lastSubmittedRecord.code ? 'edit' : 'new';
@@ -678,7 +897,7 @@
     const record = { name, attendance, guests, message, code, updatedAt: new Date().toISOString() };
     lastSubmittedRecord = record;
 
-    if (message) {
+    if (message && !USE_REMOTE_WISHES) {
       const wishes = readJson(STORAGE_KEY_WISHES, []);
       const safeWishes = Array.isArray(wishes) ? wishes : [];
       const nextWishes =
@@ -741,9 +960,24 @@
     }
   });
 
+  document.addEventListener('visibilitychange', () => {
+    if (isRsvpViewVisible()) {
+      fetchWishesFromSheet();
+    }
+  });
+
+  window.addEventListener('focus', () => {
+    if (isRsvpViewVisible()) {
+      fetchWishesFromSheet();
+    }
+  });
+
   /* Hydrate initial state: always show a fresh RSVP form when reopening the site */
   try {
     localStorage.removeItem(STORAGE_KEY_PASS);
+    if (USE_REMOTE_WISHES) {
+      localStorage.removeItem(STORAGE_KEY_WISHES);
+    }
   } catch {
     // Abaikan jika localStorage tidak tersedia
   }
@@ -753,5 +987,7 @@
   rsvpFormCard.hidden = false;
   rsvpPassCard.hidden = true;
   renderWishes();
-  fetchWishesFromSheet();
+  if (!USE_REMOTE_WISHES) {
+    fetchWishesFromSheet();
+  }
 })();

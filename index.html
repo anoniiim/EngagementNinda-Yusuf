@@ -158,12 +158,28 @@
           <p class="cover-guest-name" id="coverGuestName"></p>
         </div>
 
+        <div class="cover-pin-wrap" id="pinGateWrap">
+          <label for="guestPinInput" class="cover-pin-label">Masukkan PIN Undangan</label>
+          <input
+            type="text"
+            id="guestPinInput"
+            class="cover-pin-input"
+            placeholder="Contoh: NY-101"
+            maxlength="24"
+            autocomplete="one-time-code"
+            autocapitalize="characters"
+            spellcheck="false"
+            aria-describedby="pinError"
+          >
+          <p class="cover-pin-error" id="pinError" role="alert" aria-live="polite" hidden></p>
+        </div>
+
         <button type="button" id="openInvitationBtn" class="btn-primary btn-cover">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="3" y="5" width="18" height="14" rx="2"></rect>
             <path d="M3 7l9 6 9-6"></path>
           </svg>
-          <span>Buka Undangan</span>
+          <span id="openInvitationLabel">Buka Undangan</span>
         </button>
 
         <p class="cover-venue-note">11.00 AM &middot; Hall Arunaya Resto</p>
@@ -609,7 +625,7 @@
                     <button type="button" class="stepper-btn" id="decGuestBtn" aria-label="Kurangi jumlah tamu">&minus;</button>
                     <input type="number" id="guestCount" name="guestCount" value="1" min="1" max="5" inputmode="numeric" readonly>
                     <button type="button" class="stepper-btn" id="incGuestBtn" aria-label="Tambah jumlah tamu">+</button>
-                    <span class="stepper-hint">Maks. 5 tamu</span>
+                    <span class="stepper-hint" id="guestMaxHint">Maks. 5 tamu</span>
                   </div>
                 </div>
 
