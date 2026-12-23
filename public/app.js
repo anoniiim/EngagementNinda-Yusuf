@@ -65,6 +65,7 @@
   const wishesList = document.getElementById('wishesList');
 
   let isEditingExisting = false;
+  let lastSubmittedRecord = null;
   let remoteWishes = [];
 
   /* -----------------------------------------------------------------------
@@ -560,18 +561,24 @@
       author.className = 'wish-author';
       author.textContent = wish.name;
 
-      const meta = document.createElement('span');
-      meta.className = 'wish-meta';
-      const dateStr = wish.createdAt
-        ? new Date(wish.createdAt).toLocaleDateString('id-ID', {
-            day: 'numeric',
-            month: 'short',
-            year: 'numeric',
-          })
-        : '';
-      meta.textContent = dateStr ? `${wish.attendance} · ${dateStr}` : wish.attendance;
+      const parsedDate = wish.createdAt ? new Date(wish.createdAt) : null;
+      const dateStr =
+        parsedDate && !Number.isNaN(parsedDate.getTime())
+          ? parsedDate.toLocaleDateString('id-ID', {
+              day: 'numeric',
+              month: 'short',
+              year: 'numeric',
+            })
+          : '';
 
-      head.append(author, meta);
+      if (dateStr) {
+        const meta = document.createElement('span');
+        meta.className = 'wish-meta';
+        meta.textContent = dateStr;
+        head.append(author, meta);
+      } else {
+        head.append(author);
+      }
 
       const text = document.createElement('p');
       text.className = 'wish-text';
@@ -587,15 +594,19 @@
   async function fetchWishesFromSheet() {
     if (!GOOGLE_SHEET_URL) return;
     try {
-      const res = await fetch(`${GOOGLE_SHEET_URL}?action=list`, { method: 'GET' });
+      const res = await fetch(`${GOOGLE_SHEET_URL}?action=list`, {
+        method: 'GET',
+        redirect: 'follow',
+      });
       if (!res.ok) return;
-      const data = await res.json();
-      if (data && Array.isArray(data.wishes)) {
+      const rawText = await res.text();
+      const data = JSON.parse(rawText);
+      if (data && data.ok !== false && Array.isArray(data.wishes)) {
         remoteWishes = data.wishes;
         renderWishes();
       }
     } catch {
-      // Tetap tampilkan ucapan lokal jika sedang offline
+      // Tetap tampilkan ucapan lokal jika sedang offline atau skrip belum siap
     }
   }
 
@@ -608,6 +619,7 @@
     try {
       const res = await fetch(GOOGLE_SHEET_URL, {
         method: 'POST',
+        redirect: 'follow',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify({
           timestamp: record.updatedAt,
@@ -619,15 +631,30 @@
           mode,
         }),
       });
-      if (!res.ok) throw new Error('HTTP error');
-      const data = await res.json().catch(() => null);
-      if (data && Array.isArray(data.wishes)) {
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const rawText = await res.text();
+      let data = null;
+      try {
+        data = JSON.parse(rawText);
+      } catch {
+        throw new Error('INVALID_JSON');
+      }
+      if (!data || data.ok !== true) {
+        throw new Error((data && data.error) ? String(data.error) : 'SYNC_REJECTED');
+      }
+      if (Array.isArray(data.wishes)) {
         remoteWishes = data.wishes;
         renderWishes();
       }
       setSyncStatus('Data RSVP & ucapan berhasil tersimpan di Google Spreadsheet.');
-    } catch {
-      setSyncStatus('Gagal terhubung ke Spreadsheet saat ini. Data tetap tersimpan aman di perangkat ini.', true);
+    } catch (err) {
+      const isBadScript = err && err.message === 'INVALID_JSON';
+      setSyncStatus(
+        isBadScript
+          ? 'Gagal menyimpan ke Spreadsheet: skrip Apps Script belum terpasang atau belum di-deploy versi baru. Data tetap tersimpan di perangkat ini.'
+          : 'Gagal terhubung ke Spreadsheet saat ini. Data tetap tersimpan aman di perangkat ini.',
+        true
+      );
     }
   }
 
@@ -645,12 +672,11 @@
     const guests = attendance === 'Hadir' ? Math.min(5, Math.max(1, Number(guestCountInput.value) || 1)) : 0;
     const message = guestMessageInput.value.trim();
 
-    const existingPass = readJson(STORAGE_KEY_PASS, null);
-    const mode = isEditingExisting && existingPass && existingPass.code ? 'edit' : 'new';
-    const code = mode === 'edit' ? existingPass.code : generateCode();
+    const mode = isEditingExisting && lastSubmittedRecord && lastSubmittedRecord.code ? 'edit' : 'new';
+    const code = mode === 'edit' ? lastSubmittedRecord.code : generateCode();
 
     const record = { name, attendance, guests, message, code, updatedAt: new Date().toISOString() };
-    writeJson(STORAGE_KEY_PASS, record);
+    lastSubmittedRecord = record;
 
     if (message) {
       const wishes = readJson(STORAGE_KEY_WISHES, []);
@@ -659,7 +685,7 @@
         mode === 'edit'
           ? safeWishes.filter((w) => !(w.code && w.code === code))
           : safeWishes;
-      nextWishes.unshift({ code, name, attendance, message, createdAt: record.updatedAt });
+      nextWishes.unshift({ code, name, message, createdAt: record.updatedAt });
       writeJson(STORAGE_KEY_WISHES, nextWishes.slice(0, 100));
       renderWishes();
     }
@@ -671,17 +697,16 @@
   });
 
   editRsvpBtn.addEventListener('click', () => {
-    const existing = readJson(STORAGE_KEY_PASS, null);
-    if (existing) {
-      guestNameInput.value = existing.name || '';
-      guestCountInput.value = String(existing.guests || 1);
-      guestMessageInput.value = existing.message || '';
+    if (lastSubmittedRecord) {
+      guestNameInput.value = lastSubmittedRecord.name || '';
+      guestCountInput.value = String(lastSubmittedRecord.guests || 1);
+      guestMessageInput.value = lastSubmittedRecord.message || '';
       attendanceInputs.forEach((input) => {
-        input.checked = input.value === existing.attendance;
+        input.checked = input.value === lastSubmittedRecord.attendance;
       });
       syncGuestCountVisibility();
     }
-    isEditingExisting = true;
+    isEditingExisting = Boolean(lastSubmittedRecord && lastSubmittedRecord.code);
     setSyncStatus('');
     rsvpPassCard.hidden = true;
     rsvpFormCard.hidden = false;
@@ -698,6 +723,7 @@
       nameError.textContent = '';
       syncGuestCountVisibility();
       isEditingExisting = false;
+      lastSubmittedRecord = null;
       setSyncStatus('');
       rsvpPassCard.hidden = true;
       rsvpFormCard.hidden = false;
@@ -715,12 +741,17 @@
     }
   });
 
-  /* Hydrate initial state on Halaman Awal */
-  syncGuestCountVisibility();
-  const savedPass = readJson(STORAGE_KEY_PASS, null);
-  if (savedPass && savedPass.name && savedPass.code) {
-    showPass(savedPass);
+  /* Hydrate initial state: always show a fresh RSVP form when reopening the site */
+  try {
+    localStorage.removeItem(STORAGE_KEY_PASS);
+  } catch {
+    // Abaikan jika localStorage tidak tersedia
   }
+  syncGuestCountVisibility();
+  isEditingExisting = false;
+  lastSubmittedRecord = null;
+  rsvpFormCard.hidden = false;
+  rsvpPassCard.hidden = true;
   renderWishes();
   fetchWishesFromSheet();
 })();
