@@ -461,33 +461,109 @@ textarea {
   transform: scale(1.12);
 }
 
-/* Cover Ambient Birds (glide gracefully behind text) */
-.cover-birds {
+/* Cover Twin Golden Phoenixes (Burung Hong) flying from left & right */
+.cover-gate.is-parting .phoenix-flyer,
+.cover-gate.is-parting .cover-water-fx {
+  opacity: 0 !important;
+  animation-play-state: paused;
+}
+
+.phoenix-flyer {
   position: absolute;
-  inset: 0;
   z-index: 4;
   pointer-events: none;
-  overflow: hidden;
-  transition: opacity 420ms ease;
+  mix-blend-mode: screen;
+  will-change: transform, opacity;
+  transition: opacity 360ms ease;
 }
 
-.cover-gate.is-parting .cover-birds,
-.cover-gate.is-parting .cover-water-fx {
-  opacity: 0;
+.phoenix-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: brightness(1.06) contrast(1.12);
+  transform-origin: 55% 48%;
+  animation: phoenixSoar 2.8s ease-in-out infinite alternate;
 }
 
-.cover-bird-1 {
-  top: 16%;
-  width: 56px;
-  animation: craneGlide 17s linear infinite;
-  animation-delay: -3s;
+.phoenix-img-flip {
+  transform: scaleX(-1);
+  animation: phoenixSoarFlip 3.1s ease-in-out infinite alternate;
 }
 
-.cover-bird-2 {
-  top: 56%;
-  width: 44px;
-  animation: craneGlide 23s linear infinite;
-  animation-delay: -11s;
+.phoenix-left {
+  top: 12%;
+  left: -175px;
+  width: 165px;
+  animation: phoenixFlyLeftToRight 16s linear infinite;
+}
+
+.phoenix-right {
+  top: 50%;
+  right: -175px;
+  width: 155px;
+  animation: phoenixFlyRightToLeft 19s linear infinite;
+  animation-delay: -6s;
+}
+
+@keyframes phoenixFlyLeftToRight {
+  0% {
+    transform: translate3d(0, 20px, 0) rotate(-4deg);
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(340px, -18px, 0) rotate(2deg);
+    opacity: 0.78;
+  }
+  92% {
+    opacity: 0.68;
+  }
+  100% {
+    transform: translate3d(680px, -36px, 0) rotate(-3deg);
+    opacity: 0;
+  }
+}
+
+@keyframes phoenixFlyRightToLeft {
+  0% {
+    transform: translate3d(0, 18px, 0) rotate(4deg);
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.68;
+  }
+  50% {
+    transform: translate3d(-340px, -16px, 0) rotate(-2deg);
+    opacity: 0.75;
+  }
+  92% {
+    opacity: 0.66;
+  }
+  100% {
+    transform: translate3d(-680px, -34px, 0) rotate(3deg);
+    opacity: 0;
+  }
+}
+
+@keyframes phoenixSoar {
+  from {
+    transform: translateY(-3px) scaleY(1);
+  }
+  to {
+    transform: translateY(4px) scaleY(0.92);
+  }
+}
+
+@keyframes phoenixSoarFlip {
+  from {
+    transform: scaleX(-1) translateY(-3px) scaleY(1);
+  }
+  to {
+    transform: scaleX(-1) translateY(4px) scaleY(0.92);
+  }
 }
 
 /* Cover Flowing Waterfall, Mist & Shimmering Golden Pond Ripples */
@@ -1884,8 +1960,21 @@ body.cover-opened .hero-content > :nth-child(7) { animation-delay: 540ms; }
   margin-top: 18px;
 }
 
+.sync-status {
+  margin-top: 16px;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--gold-200);
+}
+
+.sync-status.is-error {
+  color: #f7b0ad;
+}
+
 .pass-actions {
-  margin-top: 20px;
+  margin-top: 18px;
+  display: grid;
+  gap: 10px;
 }
 
 /* Wishes */
@@ -2003,7 +2092,8 @@ body.cover-opened .hero-content > :nth-child(7) { animation-delay: 540ms; }
   .waterfall-mist,
   .pond-ripple,
   .cover-mist,
-  .cover-bird,
+  .phoenix-flyer,
+  .phoenix-img,
   .mist-layer,
   .moon-glow,
   .hero-img,

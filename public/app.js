@@ -5,6 +5,9 @@
   const STORAGE_KEY_WISHES = 'engagement_ninda_yusuf_wishes_v1';
   // Event starts 31 January 2027 at 11.00 AM WIB (+07:00)
   const EVENT_ISO = '2027-01-31T11:00:00+07:00';
+  // Tempel URL Web App Google Apps Script di sini agar semua RSVP & Doa/Ucapan tersimpan otomatis di Google Sheets.
+  // Panduan lengkap ada di file google-apps-script/Code.gs dan README.md.
+  const GOOGLE_SHEET_URL = '';
 
   const coverGate = document.getElementById('coverGate');
   const openBtn = document.getElementById('openInvitationBtn');
@@ -54,10 +57,15 @@
   const declinedGuestName = document.getElementById('declinedGuestName');
   const copyCodeBtn = document.getElementById('copyCodeBtn');
   const copyFeedback = document.getElementById('copyFeedback');
+  const rsvpSyncStatus = document.getElementById('rsvpSyncStatus');
   const editRsvpBtn = document.getElementById('editRsvpBtn');
+  const newRsvpBtn = document.getElementById('newRsvpBtn');
 
   const wishesEmpty = document.getElementById('wishesEmpty');
   const wishesList = document.getElementById('wishesList');
+
+  let isEditingExisting = false;
+  let remoteWishes = [];
 
   /* -----------------------------------------------------------------------
      1. Optional ?to= Guest Name Greeting (safely rendered via textContent)
@@ -500,9 +508,37 @@
     }
   }
 
+  function setSyncStatus(text, isError = false) {
+    if (!rsvpSyncStatus) return;
+    if (!text) {
+      rsvpSyncStatus.textContent = '';
+      rsvpSyncStatus.hidden = true;
+      rsvpSyncStatus.classList.remove('is-error');
+      return;
+    }
+    rsvpSyncStatus.textContent = text;
+    rsvpSyncStatus.hidden = false;
+    rsvpSyncStatus.classList.toggle('is-error', isError);
+  }
+
+  function mergeWishes(primary, secondary) {
+    const map = new Map();
+    [...primary, ...secondary].forEach((wish) => {
+      if (!wish || !wish.name || !wish.message) return;
+      const key = wish.code || `${wish.name}|${wish.message}|${wish.createdAt || ''}`;
+      if (!map.has(key)) {
+        map.set(key, wish);
+      }
+    });
+    return Array.from(map.values())
+      .sort((a, b) => new Date(b.createdAt || 0).getTime() - new Date(a.createdAt || 0).getTime())
+      .slice(0, 100);
+  }
+
   function renderWishes() {
-    const wishes = readJson(STORAGE_KEY_WISHES, []);
-    if (!Array.isArray(wishes) || wishes.length === 0) {
+    const localWishes = readJson(STORAGE_KEY_WISHES, []);
+    const wishes = mergeWishes(remoteWishes, Array.isArray(localWishes) ? localWishes : []);
+    if (wishes.length === 0) {
       wishesEmpty.hidden = false;
       wishesList.hidden = true;
       wishesList.replaceChildren();
@@ -548,6 +584,53 @@
     wishesList.replaceChildren(fragment);
   }
 
+  async function fetchWishesFromSheet() {
+    if (!GOOGLE_SHEET_URL) return;
+    try {
+      const res = await fetch(`${GOOGLE_SHEET_URL}?action=list`, { method: 'GET' });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (data && Array.isArray(data.wishes)) {
+        remoteWishes = data.wishes;
+        renderWishes();
+      }
+    } catch {
+      // Tetap tampilkan ucapan lokal jika sedang offline
+    }
+  }
+
+  async function syncToSheet(record, mode) {
+    if (!GOOGLE_SHEET_URL) {
+      setSyncStatus('Tersimpan di perangkat ini. Hubungkan URL Google Spreadsheet di public/app.js agar data terkumpul online.');
+      return;
+    }
+    setSyncStatus('Menyimpan ke Spreadsheet...');
+    try {
+      const res = await fetch(GOOGLE_SHEET_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          timestamp: record.updatedAt,
+          code: record.code,
+          name: record.name,
+          attendance: record.attendance,
+          guests: record.guests,
+          message: record.message,
+          mode,
+        }),
+      });
+      if (!res.ok) throw new Error('HTTP error');
+      const data = await res.json().catch(() => null);
+      if (data && Array.isArray(data.wishes)) {
+        remoteWishes = data.wishes;
+        renderWishes();
+      }
+      setSyncStatus('Data RSVP & ucapan berhasil tersimpan di Google Spreadsheet.');
+    } catch {
+      setSyncStatus('Gagal terhubung ke Spreadsheet saat ini. Data tetap tersimpan aman di perangkat ini.', true);
+    }
+  }
+
   rsvpForm.addEventListener('submit', (event) => {
     event.preventDefault();
     const name = guestNameInput.value.trim();
@@ -563,20 +646,27 @@
     const message = guestMessageInput.value.trim();
 
     const existingPass = readJson(STORAGE_KEY_PASS, null);
-    const code = existingPass && existingPass.code ? existingPass.code : generateCode();
+    const mode = isEditingExisting && existingPass && existingPass.code ? 'edit' : 'new';
+    const code = mode === 'edit' ? existingPass.code : generateCode();
 
     const record = { name, attendance, guests, message, code, updatedAt: new Date().toISOString() };
     writeJson(STORAGE_KEY_PASS, record);
 
     if (message) {
       const wishes = readJson(STORAGE_KEY_WISHES, []);
-      const filtered = Array.isArray(wishes) ? wishes.filter((w) => !(w.code && w.code === code)) : [];
-      filtered.unshift({ code, name, attendance, message, createdAt: new Date().toISOString() });
-      writeJson(STORAGE_KEY_WISHES, filtered.slice(0, 50));
+      const safeWishes = Array.isArray(wishes) ? wishes : [];
+      const nextWishes =
+        mode === 'edit'
+          ? safeWishes.filter((w) => !(w.code && w.code === code))
+          : safeWishes;
+      nextWishes.unshift({ code, name, attendance, message, createdAt: record.updatedAt });
+      writeJson(STORAGE_KEY_WISHES, nextWishes.slice(0, 100));
       renderWishes();
     }
 
+    isEditingExisting = false;
     showPass(record);
+    syncToSheet(record, mode);
     rsvpPassCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   });
 
@@ -591,9 +681,29 @@
       });
       syncGuestCountVisibility();
     }
+    isEditingExisting = true;
+    setSyncStatus('');
     rsvpPassCard.hidden = true;
     rsvpFormCard.hidden = false;
   });
+
+  if (newRsvpBtn) {
+    newRsvpBtn.addEventListener('click', () => {
+      guestNameInput.value = '';
+      guestCountInput.value = '1';
+      guestMessageInput.value = '';
+      attendanceInputs.forEach((input) => {
+        input.checked = input.value === 'Hadir';
+      });
+      nameError.textContent = '';
+      syncGuestCountVisibility();
+      isEditingExisting = false;
+      setSyncStatus('');
+      rsvpPassCard.hidden = true;
+      rsvpFormCard.hidden = false;
+      guestNameInput.focus();
+    });
+  }
 
   copyCodeBtn.addEventListener('click', async () => {
     const codeText = passCode.textContent || '';
@@ -612,4 +722,5 @@
     showPass(savedPass);
   }
   renderWishes();
+  fetchWishesFromSheet();
 })();

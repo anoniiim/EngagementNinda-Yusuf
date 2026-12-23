@@ -57,20 +57,12 @@
         <div class="door-edge-trim door-edge-left"></div>
       </div>
 
-      <!-- Ambient flying birds behind cover text (glide & flap gracefully across dark velvet sky) -->
-      <div class="cover-birds" aria-hidden="true">
-        <svg class="crane-svg cover-bird cover-bird-1" viewBox="0 0 110 56" fill="none">
-          <path class="crane-wing" d="M46 28 C38 14, 24 4, 10 2 C18 14, 28 24, 38 30" fill="rgba(252,243,224,0.88)"/>
-          <path d="M4 36 C18 32, 34 30, 50 28 C64 25, 78 18, 96 14 C86 22, 74 29, 58 33 C42 36, 22 37, 4 36 Z" fill="rgba(252,243,224,0.94)"/>
-          <path class="crane-wing-back" d="M52 28 C58 14, 68 8, 82 6 C72 16, 64 23, 56 30" fill="rgba(232,199,130,0.84)"/>
-          <circle cx="95" cy="14" r="2.2" fill="#d93844"/>
-        </svg>
-        <svg class="crane-svg cover-bird cover-bird-2" viewBox="0 0 110 56" fill="none">
-          <path class="crane-wing" d="M46 28 C38 14, 24 4, 10 2 C18 14, 28 24, 38 30" fill="rgba(252,243,224,0.78)"/>
-          <path d="M4 36 C18 32, 34 30, 50 28 C64 25, 78 18, 96 14 C86 22, 74 29, 58 33 C42 36, 22 37, 4 36 Z" fill="rgba(252,243,224,0.86)"/>
-          <path class="crane-wing-back" d="M52 28 C58 14, 68 8, 82 6 C72 16, 64 23, 56 30" fill="rgba(232,199,130,0.74)"/>
-          <circle cx="95" cy="14" r="2.2" fill="#d93844"/>
-        </svg>
+      <!-- Twin golden Phoenixes (Burung Hong) soaring gracefully from left & right behind cover text -->
+      <div class="phoenix-flyer phoenix-left" aria-hidden="true">
+        <img src="./public/assets/images/phoenix-hong-gold.jpg" alt="" class="phoenix-img" referrerPolicy="no-referrer">
+      </div>
+      <div class="phoenix-flyer phoenix-right" aria-hidden="true">
+        <img src="./public/assets/images/phoenix-hong-gold.jpg" alt="" class="phoenix-img phoenix-img-flip" referrerPolicy="no-referrer">
       </div>
 
       <!-- Subtle flowing waterfall streaks, mist & shimmering golden pond ripples over bottom landscape -->
@@ -663,8 +655,11 @@
                 <p class="chinese-blessing pass-blessing" lang="zh">百年好合 &middot; 白头偕老</p>
               </div>
 
+              <p class="sync-status" id="rsvpSyncStatus" role="status" aria-live="polite" hidden></p>
+
               <div class="pass-actions">
                 <button type="button" id="editRsvpBtn" class="btn-ghost">Ubah Konfirmasi</button>
+                <button type="button" id="newRsvpBtn" class="btn-primary">Isi RSVP / Ucapan Lain</button>
               </div>
             </div>
 
