@@ -39,6 +39,7 @@ app.get('/api/qr', async (req, res) => {
 });
 
 app.use(express.static(path.join(__dirname, 'public'), { dotfiles: 'ignore' }));
+app.use('/public', express.static(path.join(__dirname, 'public'), { dotfiles: 'ignore' }));
 
 app.get('/', (_req, res) => {
   res.sendFile(indexPath);

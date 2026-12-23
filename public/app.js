@@ -455,6 +455,29 @@
       passQrImage.hidden = true;
       passQrFallback.hidden = false;
     };
+
+    if (window.InvitationQR && typeof window.InvitationQR.toDataURL === 'function') {
+      window.InvitationQR.toDataURL(
+        code.toUpperCase(),
+        {
+          width: 240,
+          margin: 1,
+          color: {
+            dark: '#2B090C',
+            light: '#F7F1E6',
+          },
+        },
+        (err, url) => {
+          if (err || !url) {
+            passQrImage.src = `/api/qr?code=${encodeURIComponent(code)}`;
+            return;
+          }
+          passQrImage.src = url;
+        }
+      );
+      return;
+    }
+
     passQrImage.src = `/api/qr?code=${encodeURIComponent(code)}`;
   }
 
